@@ -1,54 +1,81 @@
+import { useState } from "react";
+import { supabase } from "./lib/supabaseClient";
+
 export default function CadastroForm({ irParaLogin }) {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+
+async function handleCadastro(e) {
+  e.preventDefault();
+
+  // cadastra no supabase auth
+  const { data, error } = await supabase.auth.signUp({
+    email: email,
+    password: senha,
+    options: {
+      data: { full_name: nome } // A chave correta seria "full_name" para armazenar o nome do usuário
+    }
+  });
+
+  if (error) {
+    alert("Erro ao cadastrar: " + error.message);
+    return;
+  }
+
+  alert("Usuário cadastrado com sucesso!");
+  irParaLogin();
+}
+
+
   return (
     <form
-      action="#"
-      method="post"
-      className="bg-gray-800 p-8 rounded-lg shadow-lg w-80">
-      <h2 className="text-2xl mb-6 text-center text-white">Cadastro</h2>
+      onSubmit={handleCadastro}
+      className="bg-gray-800 p-8 rounded-lg shadow-lg w-80 text-white"
+    >
+      <h2 className="text-2xl mb-6 text-center">Cadastro</h2>
 
-      <label htmlFor="nome" className="block text-sm mb-2 text-white">Nome completo:</label>
+      <label className="block text-sm mb-2">Nome completo:</label>
       <input
         type="text"
-        id="nome"
-        name="nome"
         required
-        className="w-full p-3 mb-4 border-2 border-white rounded text-black bg-white focus:outline-none focus:ring-2 focus:ring-gray-500"/>
+        className="w-full p-3 mb-4 border-2 border-white rounded text-black bg-white"
+        value={nome}
+        onChange={(e) => setNome(e.target.value)}
+      />
 
-      <label htmlFor="email" className="block text-sm mb-2 text-white">E-mail:</label>
+      <label className="block text-sm mb-2">E-mail:</label>
       <input
         type="email"
-        id="email"
-        name="email"
         required
-        className="w-full p-3 mb-4 border-2 border-white rounded text-black bg-white focus:outline-none focus:ring-2 focus:ring-gray-500"/>
+        className="w-full p-3 mb-4 border-2 border-white rounded text-black bg-white"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
 
-      <label htmlFor="senha" className="block text-sm mb-2 text-white">Senha:</label>
+      <label className="block text-sm mb-2">Senha:</label>
       <input
         type="password"
-        id="senha"
-        name="senha"
         required
-        className="w-full p-3 mb-4 border-2 border-white rounded text-black bg-white focus:outline-none focus:ring-2 focus:ring-gray-500"/>
-      <label htmlFor="confirmar-senha" className="block text-sm mb-2 text-white">Confirmar senha:</label>
+        className="w-full p-3 mb-4 border-2 border-white rounded text-black bg-white"
+        value={senha}
+        onChange={(e) => setSenha(e.target.value)}
+      />
 
-      <input
-        type="password"
-        id="confirmar-senha"
-        name="confirmar-senha"
-        required
-        className="w-full p-3 mb-6 border-2 border-white rounded text-black bg-white focus:outline-none focus:ring-2 focus:ring-gray-500"/>
+      <button
+        type="submit"
+        className="w-full bg-gray-700 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition"
+      >
+        Cadastrar
+      </button>
 
-      <div className="flex justify-between">
-
-        <button
-          type="submit"
-          className="bg-gray-700 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition">Cadastrar</button>
-
-        <button
-          type="button"
-          onClick={irParaLogin}
-          className="bg-gray-700 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition">Voltar</button>
-      </div>
+      <button
+        type="button"
+        onClick={irParaLogin}
+        className="mt-4 w-full bg-gray-700 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition"
+      >
+        Voltar
+      </button>
     </form>
   );
 }

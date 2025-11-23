@@ -12,10 +12,11 @@ export default function App() {
     <div className="bg-gray-900 text-white flex items-center justify-center min-h-screen">
       <div className="flex flex-col items-center w-full max-w-4xl px-4">
         <Header />
-        {tela === "login" && (<LoginForm irParaCadastro={() => setTela("cadastro")} irParaPainel={() => setTela("painelAdmin")}/> )}
         {tela === "cadastro" && <CadastroForm irParaLogin={() => setTela("login")} />}
         {tela === "painelAdmin" && (<PainelAdmin irParaLogin={() => setTela("login")}irParaPainelCliente={() => setTela("painelCliente")}/> )}
         {tela === "painelCliente" && (<PainelCliente irParaLogin={() => setTela("login")} /> )}
+        {tela === "login" && (<LoginForm irParaCadastro={() => setTela("cadastro")} setTela={setTela} />
+)}
       </div>
     </div>
   );
